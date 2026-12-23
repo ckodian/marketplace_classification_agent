@@ -9,7 +9,9 @@ Providers:
   AnthropicChat  Claude through the Messages API `output_config.format`
 
 make_llm(role) picks the provider and model for the classifier or the
-critic from settings, so the agents and the pipeline never name a provider.
+critic from settings, so the agents and the pipeline never name a provider,
+and wraps it in the response cache (src/services/llm_cache.py) unless
+LLM_CACHE_MODE=off.
 
 Each client records its most recent call in `last_call` (model, tokens,
 latency, stop reason), for the trace and for cost reporting. Clients are
@@ -48,6 +50,9 @@ class LLMCall(BaseModel):
     cache_creation_input_tokens: int = 0
     latency_ms: int
     stop_reason: str | None = None
+    # True when the reply came from llm_cache: the tokens are what the
+    # original call used, and this call cost nothing.
+    cached: bool = False
 
 
 class LLMClient(Protocol):
@@ -251,5 +256,12 @@ def make_llm(role: Role) -> LLMClient:
     else:
         raise ValueError(f"unknown provider {provider!r} for {role}")
 
-    logger.info("%s uses %s / %s", role, client.provider, client.model)
+    if settings.llm_cache_mode != "off":
+        # Imported here: llm_cache imports this module.
+        from src.database import async_session_factory
+        from src.services.llm_cache import CachedLLM
+        client = CachedLLM(client, async_session_factory, mode=settings.llm_cache_mode)
+
+    logger.info("%s uses %s / %s (cache: %s)", role, client.provider, client.model,
+                settings.llm_cache_mode)
     return client

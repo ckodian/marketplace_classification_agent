@@ -8,3 +8,4 @@ sqlalchemy[asyncio]
 sqlalchemy_utils
 httpx
 psycopg[binary]
+anthropic

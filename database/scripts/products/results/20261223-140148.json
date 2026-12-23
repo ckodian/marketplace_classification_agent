@@ -1,0 +1,24 @@
+[
+  {
+    "sample": {
+      "case": "easy",
+      "expected": "Animals & Pet Supplies > Pet Supplies > Bird Supplies > Bird Cage Accessories > Bird Cage Food & Water Dishes",
+      "product": {
+        "product_id": "s-001",
+        "title": "Stainless Steel Clip-On Water Dish for Parrot Cages",
+        "description": "Rust-proof 300 ml cup with a screw clamp that fits cage bars up to 10 mm. Suitable for cockatiels, conures and small parrots.",
+        "attributes": {
+          "material": "stainless steel",
+          "capacity_ml": 300
+        },
+        "price": {
+          "amount": "12.95",
+          "currency": "AUD"
+        }
+      }
+    },
+    "response": null,
+    "error": "HTTPStatusError(\"Server error '500 Internal Server Error' for url 'http://localhost:8000/products/classify'\\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500\") Internal Server Error",
+    "seconds": 1.0
+  }
+]

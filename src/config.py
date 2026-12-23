@@ -31,6 +31,10 @@ class Settings(BaseSettings):
     # a reply cut off by the cap fails validation instead of hanging.
     llm_max_output_tokens: int = 1024
 
+    # Response cache (table llm_cache). use: answer from the cache when
+    # possible; refresh: always call and overwrite; off: no cache.
+    llm_cache_mode: Literal["use", "refresh", "off"] = "use"
+
     anthropic_api_key: SecretStr | None = None
     anthropic_classifier_model: str = "claude-haiku-5-5"
     anthropic_critic_model: str = "claude-sonnet-5-5"
