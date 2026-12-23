@@ -11,6 +11,7 @@ class Settings(BaseSettings):
     ollama_critic_model: str = "qwen2.5vl:7b"
     ollama_vision_model: str = "qwen2.5vl:7b"
     ollama_max_batch_embedding: int = 10
+    rag_max_candidate_retrival: int = 10
 
     timeout_llm_request_seconds: int = 300
     # Ollama runs locally — first-token latency for a freshly loaded

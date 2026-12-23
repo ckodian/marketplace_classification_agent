@@ -70,6 +70,7 @@ Consider all available product attributes, including:
 -   Product type and intended purpose
 -   Technical specifications
 -   Product features and characteristics
+-   Try and pick a narrower category where possible
 
 Use the product's primary function and intended use as the main classification criteria.
 Do not classify products based solely on keywords appearing in their title or description.
@@ -145,9 +146,8 @@ Do not invent categories: Any alternative category must exist in the supplied ta
 Decision
 
 Choose one of the following outcomes:
--   Accept: The assigned category is the most appropriate classification.
--   Revise: The assigned category is incorrect or a better leaf-node category exists.
-
+-   Accept: If classifier picked appropriate category, accept the decision. 
+-   Revise: If classifier picked an inappropriate category_id, ask classifier to revise. 
 Return JSON matching the schema.
 """
 

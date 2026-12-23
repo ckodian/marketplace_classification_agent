@@ -5,7 +5,7 @@ import logging
 
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
-
+from src.config import settings
 from src.services.embedder import OllamaEmbedder   # adjust import path
 from src.models.products import Candidate, ProductContext
 
@@ -70,7 +70,7 @@ async def retrieve_candidates(
         session: AsyncSession,
         embedder: OllamaEmbedder,
         ctx: ProductContext,
-        k: int = 15,
+        k: int = settings.rag_max_candidate_retrival or 8,
 ) -> list[Candidate]:
     qvec = _vec_literal(await embedder.embed_query(ctx.to_query_text()))
     params = {"qvec": qvec, "model": embedder.model}

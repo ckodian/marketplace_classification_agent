@@ -137,9 +137,7 @@ async def classify_product(
             trace.add("critic", None, started, valid=False, error=str(e))
             critique = None
             break   # TODO: retry, or proceed without a critique (scores lower)?
-        valid = critique.category_id in ids and (
-                critique.top_category_id is None or critique.top_category_id in ids
-        )
+        valid = critique.category_id in ids
         trace.add("critic", critique, started, valid=valid)
         if critique.verdict == "accept" or not valid:
             break

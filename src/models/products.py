@@ -85,7 +85,7 @@ class Alternate(BaseModel):
 
 
 class ClassifierOutput(BaseModel):
-    category_id: str = Field(description="Must be one of the candidate category ids.")
+    category_id: str = Field(description="This is classifier picked category ID for the product.")
     confidence: float = Field(ge=0, le=1)
     rationale: str = Field(max_length=800)
     evidence: list[str] = Field(
@@ -117,13 +117,12 @@ class CriticOutput(BaseModel):
     verdict: Literal["accept", "revise"]
     issues: list[CriticIssue] = Field(default_factory=list, max_length=2)
     category_suggestion: list[str] = Field(default_factory=list, max_length=5)
-    top_category_id: str | None = None
     confidence: float = Field(ge=0, le=1)
 
     @model_validator(mode="after")
     def _revise_needs_suggestion(self) -> "CriticOutput":
-        if self.verdict == "revise" and not self.top_category_id:
-            raise ValueError("verdict 'revise' requires top_category_id")
+        if self.verdict == "revise" and not self.category_id:
+            raise ValueError("verdict 'revise' requires category_id")
         return self
 
 
